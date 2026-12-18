@@ -115,7 +115,8 @@ def main():
     download_parser.add_argument('--target', required=True, help='S3 object key to download')
     download_parser.add_argument('--destination', required=True, help='Local destination path')
 
-    subparsers.add_parser('list', help='List objects in the S3 bucket')
+    list_parser = subparsers.add_parser('list', help='List objects in the S3 bucket')
+    list_parser.add_argument('--prefix', help='Only list object keys that start with this S3 prefix')
 
     delete_parser = subparsers.add_parser('delete', help='Delete an object from S3')
     delete_parser.add_argument('--target', required=True, help='S3 object key to delete')
@@ -133,7 +134,7 @@ def main():
         elif args.command == 'download':
             download_file(args.bucket, args.target, args.destination, region=args.region)
         elif args.command == 'list':
-            list_files(args.bucket, region=args.region)
+            list_files(args.bucket, prefix=args.prefix, region=args.region)
         elif args.command == 'delete':
             delete_file(args.bucket, args.target, region=args.region)
         elif args.command == 'tags':
