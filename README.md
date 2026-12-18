@@ -4,7 +4,7 @@ A small Python script for AWS S3 file operations:
 
 - Upload files
 - Download files
-- List files in a bucket
+- List files in a bucket (optionally filtered by key prefix)
 - Delete files
 - Show tags for a file
 
@@ -41,6 +41,12 @@ List all files:
 python cloud_file_manager.py --bucket my-bucket list
 ```
 
+List only objects whose keys start with a prefix:
+
+```bash
+python cloud_file_manager.py --bucket my-bucket list --prefix docs/
+```
+
 Delete a file:
 
 ```bash
@@ -52,3 +58,7 @@ Show tags on a file:
 ```bash
 python cloud_file_manager.py --bucket my-bucket tags --target docs/example.txt
 ```
+
+## Permissions
+
+Use an IAM identity with only the S3 permissions required for the operations you need. Avoid hard-coding AWS credentials or placing them in the repository.
