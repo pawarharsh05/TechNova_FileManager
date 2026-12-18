@@ -1,6 +1,8 @@
 import argparse
 import os
 import sys
+from urllib.parse import urlencode
+
 import boto3
 from botocore.exceptions import ClientError
 
@@ -18,8 +20,8 @@ def build_tag_string(tags):
         if '=' not in tag:
             raise ValueError(f"Invalid tag format: '{tag}'. Use key=value.")
         key, value = tag.split('=', 1)
-        kv_pairs.append(f"{key}={value}")
-    return '&'.join(kv_pairs)
+        kv_pairs.append((key, value))
+    return urlencode(kv_pairs)
 
 
 def upload_file(bucket_name, file_path, object_name=None, metadata=None, tags=None, region=None):
